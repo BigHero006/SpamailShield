@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SpamailShield : Your perfect soltuion to stay safe from spam mails .</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+            color: #333;
+        }
+
+        .container {
+            margin-top: 60px;
+            max-width: 540px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(44, 62, 80, 0.12);
+            padding: 32px 28px 24px 28px;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        label {
+            font-weight: 500;
+            color: #444;
+        }
+
+        .form-control {
+            background-color: #f6f8fa;
+            border-radius: 8px;
+            border: 1px solid #dbeafe;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            box-shadow: none;
+        }
+        .form-control:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #2563eb 0%, #1e40af 100%);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 10px 28px;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(44, 62, 80, 0.08);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #1e40af 0%, #2563eb 100%);
+            box-shadow: 0 4px 16px rgba(44, 62, 80, 0.12);
+        }
+
+        .alert-success {
+            background-color: #e6fffa;
+            color: #256d4f;
+            border-color: #b2f5ea;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(44, 62, 80, 0.08);
+        }
+
+        .alert-danger {
+            background-color: #fff5f5;
+            color: #c53030;
+            border-color: #fed7d7;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(44, 62, 80, 0.08);
+        }
+
+        .mt-4 {
+            margin-top: 2rem !important;
+        }
+    </style>
+
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">Spamail Shield </h1>
+        <form method="POST" action="{{ url_for('analyze_mail') }}">
+            <div class="form-group">
+                <label for="mail">Enter your mail context:</label>
+                <textarea class="form-control" id="mail" name="mail" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Analyze</button>
+        </form>
+
+        {% if classify is defined %}
+            <div class="mt-4">
+                {% if classify == 0 %}
+                    <div class="alert alert-danger" role="alert">This is a spam mail</div>
+                {% elif classify == 1 %}
+                    <div class="alert alert-success" role="alert">This is a ham mail</div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
